@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EXO Members | EXO-L Fandom</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="members.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="images/icons/iconweb.png">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">EXO<span>L</span></a>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="member.html" class="nav-link active">Members</a></li>
+                <li><a href="albums.html" class="nav-link">Albums</a></li>
+                <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li class="member-counter">
+                    <i class="fas fa-users"></i>
+                    <span id="memberCount">0</span> EXO-L Online
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Members Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">EXO Members</h1>
+            <p class="page-subtitle">Get to know all 9 members of EXO with detailed profiles</p>
+        </div>
+    </section>
+
+    <!-- Member Filter -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="filter-controls">
+                <div class="filter-group">
+                    <label for="unitFilter">Filter by Unit:</label>
+                    <select id="unitFilter" class="filter-select">
+                        <option value="all">All Units</option>
+                        <option value="EXO-K">EXO-K</option>
+                        <option value="EXO-M">EXO-M</option>
+                        <option value="EXO">EXO</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="positionFilter">Filter by Position:</label>
+                    <select id="positionFilter" class="filter-select">
+                        <option value="all">All Positions</option>
+                        <option value="Leader">Leader</option>
+                        <option value="Main Vocalist">Main Vocalist</option>
+                        <option value="Lead Vocalist">Lead Vocalist</option>
+                        <option value="Main Dancer">Main Dancer</option>
+                        <option value="Lead Dancer">Lead Dancer</option>
+                        <option value="Main Rapper">Main Rapper</option>
+                        <option value="Lead Rapper">Lead Rapper</option>
+                        <option value="Visual">Visual</option>
+                        <option value="Maknae">Maknae</option>
+                    </select>
+                </div>
+                <button id="resetFilter" class="btn-secondary">Reset Filters</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Members Grid -->
+    <section class="members-section">
+        <div class="container">
+            <div class="members-grid" id="membersContainer">
+                <!-- Members will be loaded dynamically from members.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Member Statistics -->
+    <section class="stats-section">
+        <div class="container">
+            <h2 class="section-title">Member Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3 id="totalMembers">9</h3>
+                    <p>Total Members</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="averageAge">0</h3>
+                    <p>Average Age</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="yearsActive">13</h3>
+                    <p>Years Active</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="exokCount">6</h3>
+                    <p>EXO-K Members</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+        <!-- Modal untuk Detail Member -->
+    <div id="memberModal" class="modal">
+        <div class="modal-content">
+            <div class="close-modal">&times;</div>
+            <div class="modal-body" id="modalBody">
+                <!-- Konten modal akan dimuat di javascript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h3>EXO<span>L</span></h3>
+                    <p>Official Fansite for EXO and EXO-L</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="member.html">Members</a></li>
+                        <li><a href="albums.html">Albums</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="about.html">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h4>Social Media EXO</h4>
+                    <div class="social-icons">
+                        <a target="_blank" href="https://www.instagram.com/weareone.exo"><i class="fab fa-instagram"></i></a>
+                        <a target="_blank" href="https://www.tiktok.com/@weareone.exo_official"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 EXO-L Fandom Website. All rights reserved. | This is a fan-made website for educational purposes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="data/members.js"></script>
+    <script>
+        // Function untuk menampilkan members
+        function displayMembers() {
+            const container = document.getElementById('membersContainer');
+            container.innerHTML = '';
+            
+            let filteredMembers = [...exoMembers];
+            
+            // Apply unit filter
+            const unitFilter = document.getElementById('unitFilter').value;
+            if (unitFilter !== 'all') {
+                filteredMembers = filteredMembers.filter(member => 
+                    member.unit.includes(unitFilter)
+                );
+            }
+            
+            // Apply position filter
+            const positionFilter = document.getElementById('positionFilter').value;
+            if (positionFilter !== 'all') {
+                filteredMembers = filteredMembers.filter(member => 
+                    member.position.includes(positionFilter)
+                );
+            }
+            
+            // Tampilkan pesan jika tidak ada member
+            if (filteredMembers.length === 0) {
+                container.innerHTML = '<p class="no-results">No members found with the selected filters.</p>';
+                return;
+            }
+            
+            // Urutkan member berdasarkan usia
+            filteredMembers.sort((a, b) => {
+                const ageA = calculateAge(a.birthday);
+                const ageB = calculateAge(b.birthday);
+                return ageB - ageA; // Dari yang tertua ke termuda
+            });
+            
+            // Tampilkan semua member dengan perulangan for
+            for (let i = 0; i < filteredMembers.length; i++) {
+                const member = filteredMembers[i];
+                const age = calculateAge(member.birthday);
+                
+                const memberCard = document.createElement('div');
+                memberCard.className = 'member-card';
+                memberCard.innerHTML = `
+                    <div class="member-image">
+                        <img src="${member.image}" alt="${member.name}">
+                        <div class="member-unit">${member.unit}</div>
+                    </div>
+                    <div class="member-info">
+                        <h3 class="member-name">${member.name}</h3>
+                        <p class="member-stage-name">${member.stageName}</p>
+                        <div class="member-position">
+                            ${member.position.map(pos => `<span class="position-tag">${pos}</span>`).join('')}
+                        </div>
+                        <div class="member-details">
+                            <p><i class="fas fa-birthday-cake"></i> ${member.birthday} (${age} years)</p>
+                            <p><i class="fas fa-flag"></i> ${member.nationality}</p>
+                            <p><i class="fas fa-ruler-vertical"></i> ${member.height} cm</p>
+                        </div>
+                        <p class="member-bio">${member.bio.substring(0, 100)}...</p>
+                    </div>
+                `;
+                container.appendChild(memberCard);
+            }
+            
+            // Update statistics
+            updateMemberStats(filteredMembers);
+        }
+        
+        // Function untuk menampilkan modal member dengan data lengkap
+function showMemberModal(memberId) {
+    const member = getMemberById(memberId);
+    if (!member) return;
+    
+    const modal = document.getElementById('memberModal');
+    const modalBody = document.getElementById('modalBody');
+    const age = calculateAge(member.birthday);
+    
+    // Tentukan kelas untuk position tags berdasarkan posisi
+    function getPositionClass(position) {
+        const pos = position.toLowerCase();
+        if (pos.includes('leader')) return 'leader';
+        if (pos.includes('main vocalist')) return 'main-vocalist';
+        if (pos.includes('lead vocalist')) return 'lead-vocalist';
+        if (pos.includes('main dancer')) return 'main-dancer';
+        if (pos.includes('lead dancer')) return 'lead-dancer';
+        if (pos.includes('main rapper')) return 'main-rapper';
+        if (pos.includes('lead rapper')) return 'lead-rapper';
+        if (pos.includes('visual')) return 'visual';
+        if (pos.includes('maknae')) return 'maknae';
+        if (pos.includes('center')) return 'center';
+        if (pos.includes('face of the group')) return 'face-of-group';
+        return '';
+    }
+    
+    // Format tanggal lahir menjadi lebih mudah dibaca
+    function formatBirthday(dateStr) {
+        const date = new Date(dateStr);
+        return date.toLocaleDateString('en-US', { 
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric' 
+        });
+    }
+    
+    // Buat HTML untuk modal dengan layout yang lebih rapi
+    modalBody.innerHTML = `
+        <div class="member-modal-content">
+            <div class="modal-member-image">
+                <img src="${member.image || 'images/members/default.jpg'}" alt="${member.name}" 
+                     onerror="this.src='images/members/default.jpg'">
+            </div>
+            <div class="modal-member-info">
+                <div class="modal-member-header">
+                    <h2>${member.name}</h2>
+                    <p class="modal-stage-name">${member.stageName}</p>
+                    <p class="modal-korean-name">${member.koreanName}</p>
+                    <div>
+                        ${member.unit.map(unit => 
+                            `<span class="modal-unit-badge">${unit}</span>`
+                        ).join('')}
+                    </div>
+                </div>
+                
+                <div class="modal-member-details">
+                    <div class="detail-item">
+                        <i class="fas fa-birthday-cake"></i>
+                        <div>
+                            <span class="detail-label">Birthday</span>
+                            <span class="detail-value">${formatBirthday(member.birthday)}</span>
+                            <div style="font-size: 0.8rem; color: #888;">(${age} years old)</div>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <i class="fas fa-flag"></i>
+                        <div>
+                            <span class="detail-label">Nationality</span>
+                            <span class="detail-value">${member.nationality}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <i class="fas fa-ruler-vertical"></i>
+                        <div>
+                            <span class="detail-label">Height</span>
+                            <span class="detail-value">${member.height}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <i class="fas fa-weight"></i>
+                        <div>
+                            <span class="detail-label">Weight</span>
+                            <span class="detail-value">${member.weight || 'N/A'}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <i class="fas fa-tint"></i>
+                        <div>
+                            <span class="detail-label">Blood Type</span>
+                            <span class="detail-value">${member.bloodType || 'N/A'}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <i class="fas fa-star"></i>
+                        <div>
+                            <span class="detail-label">Debut Year</span>
+                            <span class="detail-value">2012</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="modal-positions">
+                    <h3><i class="fas fa-user-tag"></i> Positions</h3>
+                    <div class="position-tags">
+                        ${member.position.map(pos => 
+                            `<span class="position-tag-modal ${getPositionClass(pos)}">${pos}</span>`
+                        ).join('')}
+                    </div>
+                </div>
+                
+                <div class="modal-bio">
+                    <h3><i class="fas fa-book-open"></i> Biography</h3>
+                    <p>${member.bio}</p>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    // Tampilkan modal
+    modal.style.display = 'block';
+    document.body.style.overflow = 'hidden';
+}
+
+// Function untuk menutup modal
+function closeMemberModal() {
+    const modal = document.getElementById('memberModal');
+    modal.style.display = 'none';
+    document.body.style.overflow = 'auto';
+}
+
+// Update displayMembers function untuk card yang lebih baik
+function displayMembers() {
+    const container = document.getElementById('membersContainer');
+    container.innerHTML = '';
+    
+    let filteredMembers = [...exoMembers];
+    
+    // Apply unit filter
+    const unitFilter = document.getElementById('unitFilter').value;
+    if (unitFilter !== 'all') {
+        filteredMembers = filteredMembers.filter(member => 
+            member.unit.includes(unitFilter)
+        );
+    }
+    
+    // Apply position filter
+    const positionFilter = document.getElementById('positionFilter').value;
+    if (positionFilter !== 'all') {
+        filteredMembers = filteredMembers.filter(member => 
+            member.position.includes(positionFilter)
+        );
+    }
+    
+    // Tampilkan pesan jika tidak ada member
+    if (filteredMembers.length === 0) {
+        container.innerHTML = '<p class="no-results">No members found with the selected filters.</p>';
+        return;
+    }
+    
+    // Urutkan member berdasarkan usia (dari yang tertua ke termuda)
+    filteredMembers.sort((a, b) => {
+        const dateA = new Date(a.birthday);
+        const dateB = new Date(b.birthday);
+        return dateA - dateB;
+    });
+    
+    // Tampilkan semua member
+    filteredMembers.forEach(member => {
+        const age = calculateAge(member.birthday);
+        
+        const memberCard = document.createElement('div');
+        memberCard.className = 'member-card';
+        memberCard.setAttribute('data-id', member.id);
+        
+        // Tentukan unit utama untuk badge
+        const mainUnit = member.unit.includes('EXO-K') ? 'EXO-K' : 
+                        member.unit.includes('EXO-M') ? 'EXO-M' : 'EXO';
+        
+        memberCard.innerHTML = `
+            <div class="member-image">
+                <img src="${member.image || 'images/members/default.jpg'}" 
+                     alt="${member.name}"
+                     onerror="this.src='images/members/default.jpg'">
+                <div class="member-unit">${mainUnit}</div>
+            </div>
+            <div class="member-info">
+                <h3 class="member-name">${member.name}</h3>
+                <p class="member-stage-name">${member.stageName}</p>
+                <div class="member-position">
+                    ${member.position.slice(0, 2).map(pos => 
+                        `<span class="position-tag">${pos}</span>`
+                    ).join('')}
+                    ${member.position.length > 2 ? '<span class="position-tag">+more</span>' : ''}
+                </div>
+                <div class="member-details">
+                    <p><i class="fas fa-birthday-cake"></i> ${age} years old</p>
+                    <p><i class="fas fa-flag"></i> ${member.nationality}</p>
+                    <p><i class="fas fa-ruler-vertical"></i> ${member.height}</p>
+                </div>
+                <p class="member-bio">${member.bio.substring(0, 80)}...</p>
+                <div style="margin-top: 10px; font-size: 0.8rem; color: #3498db;">
+                    <i class="fas fa-info-circle"></i> Click for full profile
+                </div>
+            </div>
+        `;
+        
+        // Tambahkan event listener untuk membuka modal
+        memberCard.addEventListener('click', function(e) {
+            // Mencegah event bubbling jika diklik dari dalam
+            if (!e.target.closest('.member-info a')) {
+                showMemberModal(member.id);
+            }
+        });
+        
+        container.appendChild(memberCard);
+    });
+    
+    // Update statistics
+    updateMemberStats(filteredMembers);
+}
+
+// Event listeners untuk modal
+document.addEventListener('DOMContentLoaded', function() {
+    displayMembers();
+    
+    // Close modal ketika tombol close diklik
+    document.addEventListener('click', function(e) {
+        if (e.target.classList.contains('close-modal') || 
+            e.target.closest('.close-modal')) {
+            closeMemberModal();
+        }
+    });
+    
+    // Close modal ketika klik di luar modal content
+    const modal = document.getElementById('memberModal');
+    if (modal) {
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeMemberModal();
+            }
+        });
+    }
+    
+    // Close modal dengan tombol ESC
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            closeMemberModal();
+        }
+    });
+    
+    // Update member count (simulasi)
+    updateMemberCount();
+});
+
+        // Function untuk menghitung usia
+        function calculateAge(birthday) {
+            const birthDate = new Date(birthday);
+            const today = new Date();
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const monthDiff = today.getMonth() - birthDate.getMonth();
+            
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+            
+            return age;
+        }
+        
+        // Function untuk update statistik
+        function updateMemberStats(members) {
+            document.getElementById('totalMembers').textContent = members.length;
+            
+            // Hitung rata-rata usia dengan perulangan while
+            let totalAge = 0;
+            let i = 0;
+            while (i < members.length) {
+                totalAge += calculateAge(members[i].birthday);
+                i++;
+            }
+            const averageAge = members.length > 0 ? Math.round(totalAge / members.length) : 0;
+            document.getElementById('averageAge').textContent = averageAge;
+            
+            // Hitung jumlah member EXO-K dengan map
+            const exokMembers = members.filter(member => member.unit.includes('EXO-K')).length;
+            document.getElementById('exokCount').textContent = exokMembers;
+        }
+        
+        // Event listeners untuk filter
+        document.getElementById('unitFilter').addEventListener('change', displayMembers);
+        document.getElementById('positionFilter').addEventListener('change', displayMembers);
+        document.getElementById('resetFilter').addEventListener('click', function() {
+            document.getElementById('unitFilter').value = 'all';
+            document.getElementById('positionFilter').value = 'all';
+            displayMembers();
+        });
+        
+        // Inisialisasi saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', function() {
+            displayMembers();
+            
+            // Update member count (simulasi)
+            updateMemberCount();
+        });
+    </script>
+</body>
+</html>

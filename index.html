@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EXO-L Fandom | Official EXO Fansite</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="images/icons/iconweb.png">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">EXO<span>L</span></a>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link active">Home</a></li>
+                <li><a href="member.html" class="nav-link">Members</a></li>
+                <li><a href="albums.html" class="nav-link">Albums</a></li>
+                <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li class="member-counter">
+                    <i class="fas fa-users"></i>
+                    <span id="memberCount">0</span> EXO-L Online
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">WE ARE <span class="exo-text">EXO</span></h1>
+            <p class="hero-subtitle">Official Fansite untuk semua EXO-L di seluruh dunia</p>
+            <div class="hero-buttons">
+                <a href="member.html" class="btn-primary">Meet The Members</a>
+                <a href="albums.html" class="btn-secondary">Explore Discography</a>
+            </div>
+        </div>
+        <div class="hero-overlay"></div>
+    </section>
+
+    <!-- Latest Updates -->
+    <section class="updates">
+        <div class="container">
+            <h2 class="section-title">Latest Updates</h2>
+            <div class="updates-grid">
+                <div class="update-card">
+                    <div class="update-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <h3>Album Baru 2025</h3>
+                    <p>EXO akan merilis album full-length baru pada Q4 2025. Stay tuned!</p>
+                    <span class="update-date">Coming Soon</span>
+                </div>
+                <div class="update-card">
+                    <div class="update-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>EXO Anniversary</h3>
+                    <p>Perayaan 13th debut anniversary EXO pada 8 April 2025.</p>
+                    <span class="update-date">8 April 2025</span>
+                </div>
+                <div class="update-card">
+                    <div class="update-icon">
+                        <i class="fas fa-ticket-alt"></i>
+                    </div>
+                    <h3>World Tour</h3>
+                    <p>EXPLOration Tour akan dilanjutkan di Asia Tenggara 2025.</p>
+                    <span class="update-date">2025 Tour</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Member Spotlight -->
+    <section class="spotlight">
+        <div class="container">
+            <h2 class="section-title">Member Spotlight</h2>
+            <div class="spotlight-container">
+                <div class="spotlight-content">
+                    <h3 id="spotlightName">Kim Junmyeon (SUHO)</h3>
+                    <p id="spotlightBio">Leader dan vokal utama EXO. Lahir 22 Mei 1991. Memulai debut sebagai aktor musikal dalam 'The Man Who Laughs'.</p>
+                    <div class="spotlight-stats">
+                        <div class="stat">
+                            <span class="stat-value" id="spotlightPosition">Leader, Main Vocalist</span>
+                            <span class="stat-label">Position</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" id="spotlightBirthday">May 22, 1991</span>
+                            <span class="stat-label">Birthday</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" id="spotlightUnit">EXO-K</span>
+                            <span class="stat-label">Unit</span>
+                        </div>
+                    </div>
+                    <button class="btn-primary" onclick="changeSpotlight()">Next Member</button>
+                </div>
+                <div class="spotlight-image">
+                    <img id="spotlightImg" src="images/members/suho.jpg" alt="EXO Member">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fandom Features -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Fandom Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Biography</h3>
+                    <p>Detail lengkap biodata semua member EXO dengan informasi terupdate 2025.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-compact-disc"></i>
+                    </div>
+                    <h3>Discography</h3>
+                    <p>Koleksi lengkap semua album EXO dari debut hingga 2025.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-images"></i>
+                    </div>
+                    <h3>Gallery</h3>
+                    <p>Foto eksklusif grup dan individual member dalam berbagai konsep.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h3>EXO<span>L</span></h3>
+                    <p>Official Fansite for EXO and EXO-L</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="member.html">Members</a></li>
+                        <li><a href="albums.html">Albums</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="about.html">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h4>Social Media EXO</h4>
+                    <div class="social-icons">
+                        <a target="_blank" href="https://www.instagram.com/weareone.exo"><i class="fab fa-instagram"></i></a>
+                        <a target="_blank" href="https://www.tiktok.com/@weareone.exo_official"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 EXO-L Fandom Website. All rights reserved. | This is a fan-made website for educational purposes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="data/members.js"></script>
+</body>
+</html>

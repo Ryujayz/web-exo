@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EXO Discography | EXO-L Fandom</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="images/icons/iconweb.png">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">EXO<span>L</span></a>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="member.html" class="nav-link">Members</a></li>
+                <li><a href="albums.html" class="nav-link active">Albums</a></li>
+                <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li class="member-counter">
+                    <i class="fas fa-users"></i>
+                    <span id="memberCount">0</span> EXO-L Online
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Albums Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">EXO Discography</h1>
+            <p class="page-subtitle">Complete collection of EXO albums from debut to 2025</p>
+        </div>
+    </section>
+
+    <!-- Album Filter -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="filter-controls">
+                <div class="filter-group">
+                    <label for="albumType">Album Type:</label>
+                    <select id="albumType" class="filter-select">
+                        <option value="all">All Albums</option>
+                        <option value="Studio">Studio Albums</option>
+                        <option value="EP">EPs</option>
+                        <option value="Single">Singles</option>
+                        <option value="Repackage">Repackages</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="albumYear">Release Year:</label>
+                    <select id="albumYear" class="filter-select">
+                        <option value="all">All Years</option>
+                        <option value="2024">2024</option>
+                        <option value="2023">2023</option>
+                        <option value="2021">2021</option>
+                        <option value="2019">2019</option>
+                        <option value="2018">2018</option>
+                        <option value="2017">2017</option>
+                        <option value="2016">2016</option>
+                        <option value="2015">2015</option>
+                        <option value="2014">2014</option>
+                        <option value="2013">2013</option>
+                        <option value="2012">2012</option>
+                    </select>
+                </div>
+                <div class="search-box">
+                    <input type="text" id="albumSearch" placeholder="Search albums...">
+                    <button class="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Album Statistics -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3 id="totalAlbums">0</h3>
+                    <p>Total Albums</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="totalSongs">0</h3>
+                    <p>Total Songs</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="studioAlbums">0</h3>
+                    <p>Studio Albums</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="awards">100+</h3>
+                    <p>Music Awards</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Albums Container -->
+    <section class="albums-section">
+        <div class="container">
+            <div class="albums-container" id="albumsContainer">
+                <!-- Albums will be loaded from albums.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Song Search -->
+    <section class="song-search-section">
+        <div class="container">
+            <h2 class="section-title">Find Your Favorite EXO Song</h2>
+            <div class="search-container">
+                <input type="text" id="songSearch" placeholder="Type song title...">
+                <button id="searchSongBtn" class="btn-primary">Search Song</button>
+            </div>
+            <div id="songResults" class="song-results"></div>
+        </div>
+    </section>
+
+    <!-- Album Recommendations -->
+    <section class="recommendations">
+        <div class="container">
+            <h2 class="section-title">Album Recommendations</h2>
+            <div class="recommendation-cards" id="recommendationContainer">
+                <!-- Recommendations will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h3>EXO<span>L</span></h3>
+                    <p>Official Fansite for EXO and EXO-L</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="member.html">Members</a></li>
+                        <li><a href="albums.html">Albums</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="about.html">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h4>Social Media EXO</h4>
+                    <div class="social-icons">
+                        <a target="_blank" href="https://www.instagram.com/weareone.exo"><i class="fab fa-instagram"></i></a>
+                        <a target="_blank" href="https://www.tiktok.com/@weareone.exo_official"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 EXO-L Fandom Website. All rights reserved. | This is a fan-made website for educational purposes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="data/albums.js"></script>
+    <script>
+        // Function untuk menampilkan album
+        function displayAlbums() {
+            const container = document.getElementById('albumsContainer');
+            container.innerHTML = '';
+            
+            let filteredAlbums = [...exoAlbums];
+            
+            // Apply type filter
+            const typeFilter = document.getElementById('albumType').value;
+            if (typeFilter !== 'all') {
+                filteredAlbums = filteredAlbums.filter(album => 
+                    album.type === typeFilter
+                );
+            }
+            
+            // Apply year filter
+            const yearFilter = document.getElementById('albumYear').value;
+            if (yearFilter !== 'all') {
+                filteredAlbums = filteredAlbums.filter(album => 
+                    album.year == yearFilter
+                );
+            }
+            
+            // Apply search filter
+            const searchTerm = document.getElementById('albumSearch').value.toLowerCase();
+            if (searchTerm) {
+                filteredAlbums = filteredAlbums.filter(album => 
+                    album.title.toLowerCase().includes(searchTerm) ||
+                    album.koreanTitle.toLowerCase().includes(searchTerm)
+                );
+            }
+            
+            // Sort albums by year (newest first)
+            filteredAlbums.sort((a, b) => b.year - a.year);
+            
+            // Check if no albums found
+            if (filteredAlbums.length === 0) {
+                container.innerHTML = '<p class="no-results">No albums found matching your criteria.</p>';
+                updateAlbumStats([]);
+                return;
+            }
+            
+            // Display albums with for loop
+            for (let i = 0; i < filteredAlbums.length; i++) {
+                const album = filteredAlbums[i];
+                
+                const albumCard = document.createElement('div');
+                albumCard.className = 'album-card';
+                albumCard.innerHTML = `
+                    <div class="album-cover">
+                        <img src="${album.cover}" alt="${album.title}">
+                        <div class="album-type">${album.type}</div>
+                    </div>
+                    <div class="album-info">
+                        <h3 class="album-title">${album.title}</h3>
+                        <p class="album-korean-title">${album.koreanTitle}</p>
+                        <div class="album-details">
+                            <p><i class="fas fa-calendar-alt"></i> Released: ${album.releaseDate}</p>
+                            <p><i class="fas fa-compact-disc"></i> Type: ${album.type}</p>
+                            <p><i class="fas fa-music"></i> Tracks: ${album.tracks.length}</p>
+                            <p><i class="fas fa-star"></i> Sales: ${album.sales}</p>
+                        </div>
+                        <div class="album-tracks">
+                            <h4>Top Tracks:</h4>
+                            <ul>
+                                ${album.tracks.slice(0, 3).map(track => `<li>${track}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <button class="btn-secondary view-tracks-btn" data-album="${album.title}">View All Tracks</button>
+                    </div>
+                `;
+                container.appendChild(albumCard);
+            }
+            
+            // Add event listeners to track buttons
+            document.querySelectorAll('.view-tracks-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const albumTitle = this.getAttribute('data-album');
+                    const album = exoAlbums.find(a => a.title === albumTitle);
+                    if (album) {
+                        displayAllTracks(album);
+                    }
+                });
+            });
+            
+            // Update statistics
+            updateAlbumStats(filteredAlbums);
+            
+            // Update recommendations
+            updateRecommendations(filteredAlbums);
+        }
+        
+        // Function untuk menampilkan semua track dalam album
+        function displayAllTracks(album) {
+            const modal = document.createElement('div');
+            modal.className = 'modal';
+            modal.innerHTML = `
+                <div class="modal-content">
+                    <span class="close-modal">&times;</span>
+                    <h2>${album.title} - All Tracks</h2>
+                    <img src="${album.cover}" alt="${album.title}">
+                    <div class="track-list">
+                        <ol>
+                            ${album.tracks.map((track, index) => 
+                                `<li>${track} ${index < 3 ? '<span class="title-track">Title Track</span>' : ''}</li>`
+                            ).join('')}
+                        </ol>
+                    </div>
+                    <div class="album-stats">
+                        <p>Total Tracks: ${album.tracks.length}</p>
+                        <p>Duration: ${album.duration || 'Approx. 45 mins'}</p>
+                        <p>Label: ${album.label || 'SM Entertainment'}</p>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            // Close modal functionality
+            modal.querySelector('.close-modal').addEventListener('click', () => {
+                modal.remove();
+            });
+            
+            // Close when clicking outside
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.remove();
+                }
+            });
+        }
+        
+        // Function untuk update statistik album
+        function updateAlbumStats(albums) {
+            document.getElementById('totalAlbums').textContent = albums.length;
+            
+            // Hitung total lagu dengan perulangan while
+            let totalSongs = 0;
+            let i = 0;
+            while (i < albums.length) {
+                totalSongs += albums[i].tracks.length;
+                i++;
+            }
+            document.getElementById('totalSongs').textContent = totalSongs;
+            
+            // Hitung album studio
+            const studioAlbums = albums.filter(album => album.type === 'Studio').length;
+            document.getElementById('studioAlbums').textContent = studioAlbums;
+        }
+        
+        // Function untuk update rekomendasi
+        function updateRecommendations(albums) {
+            const container = document.getElementById('recommendationContainer');
+            container.innerHTML = '';
+            
+            // Ambil 3 album terbaru
+            const recommendations = albums.slice(0, 3);
+            
+            // Tampilkan rekomendasi dengan map
+            const recommendationHTML = recommendations.map(album => `
+                <div class="recommendation-card">
+                    <img src="${album.cover}" alt="${album.title}">
+                    <div class="recommendation-info">
+                        <h4>${album.title}</h4>
+                        <p>${album.year} • ${album.type}</p>
+                        <div class="rating">
+                            ${getStarRating(album.rating)}
+                        </div>
+                        <button class="btn-primary" onclick="displayAllTracks(${JSON.stringify(album).replace(/"/g, '&quot;')})">Listen Now</button>
+                    </div>
+                </div>
+            `).join('');
+            
+            container.innerHTML = recommendationHTML;
+        }
+        
+        // Function untuk rating bintang
+        function getStarRating(rating) {
+            const fullStars = Math.floor(rating);
+            const halfStar = rating % 1 >= 0.5;
+            let stars = '';
+            
+            for (let i = 0; i < 5; i++) {
+                if (i < fullStars) {
+                    stars += '<i class="fas fa-star"></i>';
+                } else if (i === fullStars && halfStar) {
+                    stars += '<i class="fas fa-star-half-alt"></i>';
+                } else {
+                    stars += '<i class="far fa-star"></i>';
+                }
+            }
+            
+            return stars;
+        }
+        
+        // Function untuk mencari lagu
+        function searchSong() {
+            const searchTerm = document.getElementById('songSearch').value.toLowerCase();
+            const resultsContainer = document.getElementById('songResults');
+            
+            if (!searchTerm) {
+                resultsContainer.innerHTML = '<p class="no-results">Please enter a song title to search.</p>';
+                return;
+            }
+            
+            // Cari lagu di semua album
+            const results = [];
+            
+            for (let i = 0; i < exoAlbums.length; i++) {
+                const album = exoAlbums[i];
+                
+                for (let j = 0; j < album.tracks.length; j++) {
+                    const track = album.tracks[j];
+                    
+                    if (track.toLowerCase().includes(searchTerm)) {
+                        results.push({
+                            song: track,
+                            album: album.title,
+                            year: album.year
+                        });
+                    }
+                }
+            }
+            
+            // Tampilkan hasil
+            if (results.length === 0) {
+                resultsContainer.innerHTML = '<p class="no-results">No songs found matching your search.</p>';
+            } else {
+                const resultsHTML = `
+                    <h3>Found ${results.length} song(s):</h3>
+                    <div class="song-list">
+                        ${results.map(result => `
+                            <div class="song-item">
+                                <h4>${result.song}</h4>
+                                <p>From: ${result.album} (${result.year})</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                resultsContainer.innerHTML = resultsHTML;
+            }
+        }
+        
+        // Event listeners
+        document.getElementById('albumType').addEventListener('change', displayAlbums);
+        document.getElementById('albumYear').addEventListener('change', displayAlbums);
+        document.getElementById('albumSearch').addEventListener('input', displayAlbums);
+        document.getElementById('searchSongBtn').addEventListener('click', searchSong);
+        document.getElementById('songSearch').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchSong();
+            }
+        });
+        
+        // Inisialisasi saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', function() {
+            displayAlbums();
+            updateMemberCount();
+        });
+    </script>
+</body>
+</html>

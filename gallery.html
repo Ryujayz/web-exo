@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EXO Gallery | EXO-L Fandom</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="images/icons/iconweb.png">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">EXO<span>L</span></a>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="member.html" class="nav-link">Members</a></li>
+                <li><a href="albums.html" class="nav-link">Albums</a></li>
+                <li><a href="gallery.html" class="nav-link active">Gallery</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li class="member-counter">
+                    <i class="fas fa-users"></i>
+                    <span id="memberCount">0</span> EXO-L Online
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Gallery Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">EXO Gallery</h1>
+            <p class="page-subtitle">Collection of EXO photos from various eras and concepts</p>
+        </div>
+    </section>
+
+    <!-- Gallery Filter -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="filter-controls">
+                <div class="filter-group">
+                    <label for="galleryCategory">Category:</label>
+                    <select id="galleryCategory" class="filter-select">
+                        <option value="all">All Photos</option>
+                        <option value="group">Group Photos</option>
+                        <option value="concert">Concert</option>
+                        <option value="behind">Behind The Scenes</option>
+                        <option value="award">Award Shows</option>
+                        <option value="era">Era Concepts</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="galleryYear">Year:</label>
+                    <select id="galleryYear" class="filter-select">
+                        <option value="all">All Years</option>
+                        <option value="2025">2025</option>
+                        <option value="2024">2024</option>
+                        <option value="2023">2023</option>
+                        <option value="2022">2022</option>
+                        <option value="2021">2021</option>
+                        <option value="2020">2020</option>
+                        <option value="2019">2019</option>
+                        <option value="2018">2018</option>
+                        <option value="2017">2017</option>
+                        <option value="2016">2016</option>
+                        <option value="2015">2015</option>
+                    </select>
+                </div>
+                <button id="randomPhoto" class="btn-primary">Random Photo</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Container -->
+    <section class="gallery-section">
+        <div class="container">
+            <div class="gallery-grid" id="galleryContainer">
+                <!-- Photos will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Upload Section (Simulasi) -->
+    <section class="upload-section">
+        <div class="container">
+            <h2 class="section-title">Share Your EXO Photos</h2>
+            <div class="upload-container">
+                <div class="upload-box" id="uploadBox">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h3>Upload Your EXO Photos</h3>
+                    <p>Drag and drop or click to browse</p>
+                    <input type="file" id="photoUpload" accept="image/*" multiple style="display: none;">
+                    <button class="btn-primary" onclick="document.getElementById('photoUpload').click()">Browse Files</button>
+                </div>
+                <div class="upload-info">
+                    <h4>Guidelines:</h4>
+                    <ul>
+                        <li>Only EXO-related photos</li>
+                        <li>Max file size: 5MB</li>
+                        <li>Supported formats: JPG, PNG, GIF</li>
+                        <li>No inappropriate content</li>
+                    </ul>
+                    <div class="upload-stats">
+                        <p>Total Photos Uploaded: <span id="totalPhotos">0</span></p>
+                        <p>Today's Uploads: <span id="todayUploads">0</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Viewer Modal -->
+    <div id="photoModal" class="photo-modal">
+        <span class="close-modal">&times;</span>
+        <div class="modal-content">
+            <img id="modalImage" src="" alt="EXO Photo">
+            <div class="photo-info">
+                <h3 id="photoTitle"></h3>
+                <p id="photoDescription"></p>
+                <div class="photo-meta">
+                    <span id="photoYear"></span>
+                    <span id="photoCategory"></span>
+                    <span id="photoLikes">0</span> <i class="far fa-heart"></i>
+                </div>
+                <button class="btn-primary" id="likePhoto"><i class="far fa-heart"></i> Like</button>
+                <button class="btn-secondary" id="downloadPhoto"><i class="fas fa-download"></i> Download</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h3>EXO<span>L</span></h3>
+                    <p>Official Fansite for EXO and EXO-L</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="member.html">Members</a></li>
+                        <li><a href="albums.html">Albums</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="about.html">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h4>Social Media EXO</h4>
+                    <div class="social-icons">
+                       <a target="_blank" href="https://www.instagram.com/weareone.exo"><i class="fab fa-instagram"></i></a>
+                        <a target="_blank" href="https://www.tiktok.com/@weareone.exo_official"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 EXO-L Fandom Website. All rights reserved. | This is a fan-made website for educational purposes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Data gallery
+        const exoGallery = [
+            {
+                id: 1,
+                title: "EXO Group Photo 2024",
+                category: "group",
+                year: 2024,
+                description: "EXO group photo for their 12th anniversary",
+                likes: 1250,
+                src: "images/gallery/galeri-exo2024.jpg"
+            },
+            {
+                id: 2,
+                title: "Concert Moment - EXO'rDIUM",
+                category: "concert",
+                year: 2023,
+                description: "EXO performing at their concert tour",
+                likes: 980,
+                src: "images/gallery/galeri-exortdium.jpg"
+            },
+            {
+                id: 3,
+                title: "Award Show - MAMA 2023",
+                category: "award",
+                year: 2023,
+                description: "EXO receiving award at Mnet Asian Music Awards",
+                likes: 1540,
+                src: "images/gallery/galeri-mamakonser.jpg"
+            },
+            {
+                id: 4,
+                title: "Behind The Scenes - Music Video",
+                category: "behind",
+                year: 2024,
+                description: "Behind the scenes of 'Let Me In' music video",
+                likes: 870,
+                src: "images/gallery/galeri-behindscane.jpg"
+            },
+            {
+                id: 5,
+                title: "EXO-K Subunit",
+                category: "group",
+                year: 2023,
+                description: "EXO-K members photoshoot",
+                likes: 1120,
+                src: "images/gallery/galeri-exoksubmit.jpg"
+            },
+            {
+                id: 6,
+                title: "DON'T MESS UP MY TEMPO Era",
+                category: "era",
+                year: 2018,
+                description: "Concept photos for 5th studio album",
+                likes: 2100,
+                src: "images/gallery/galeri-dontmessupera.jpg"
+            },
+            {
+                id: 7,
+                title: "Fan Meeting 2024",
+                category: "concert",
+                year: 2024,
+                description: "EXO at annual fan meeting event",
+                likes: 920,
+                src: "images/gallery/galeri-fanmeetingexo2024.jpg"
+            },
+            {
+                id: 8,
+                title: "The War Era Concept",
+                category: "era",
+                year: 2017,
+                description: "4th studio album concept photos",
+                likes: 1850,
+                src: "images/gallery/galeri-thewarconceptexo.jpeg"
+            },
+            {
+                id: 9,
+                title: "EXO at Variety Show",
+                category: "behind",
+                year: 2023,
+                description: "Behind the scenes of Knowing Bros recording",
+                likes: 760,
+                src: "images/gallery/galeri-exoatvarityshow.jpg"
+            }
+        ];
+        
+        // Function untuk menampilkan gallery
+        function displayGallery() {
+            const container = document.getElementById('galleryContainer');
+            container.innerHTML = '';
+            
+            let filteredPhotos = [...exoGallery];
+            
+            // Apply category filter
+            const categoryFilter = document.getElementById('galleryCategory').value;
+            if (categoryFilter !== 'all') {
+                filteredPhotos = filteredPhotos.filter(photo => 
+                    photo.category === categoryFilter
+                );
+            }
+            
+            // Apply year filter
+            const yearFilter = document.getElementById('galleryYear').value;
+            if (yearFilter !== 'all') {
+                filteredPhotos = filteredPhotos.filter(photo => 
+                    photo.year == yearFilter
+                );
+            }
+            
+            // Check if no photos found
+            if (filteredPhotos.length === 0) {
+                container.innerHTML = '<p class="no-results">No photos found matching your criteria.</p>';
+                return;
+            }
+            
+            // Display photos with for loop
+            for (let i = 0; i < filteredPhotos.length; i++) {
+                const photo = filteredPhotos[i];
+                
+                const photoCard = document.createElement('div');
+                photoCard.className = 'gallery-item';
+                photoCard.innerHTML = `
+                    <div class="gallery-image">
+                        <img src="${photo.src}" alt="${photo.title}" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h4>${photo.title}</h4>
+                                <p>${photo.year} • ${photo.category}</p>
+                                <div class="gallery-likes">
+                                    <i class="far fa-heart"></i> ${photo.likes}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                // Add click event to open modal
+                photoCard.addEventListener('click', () => openPhotoModal(photo));
+                
+                container.appendChild(photoCard);
+            }
+            
+            // Update photo stats
+            updatePhotoStats(filteredPhotos);
+        }
+        
+        // Function untuk membuka modal foto
+        function openPhotoModal(photo) {
+            const modal = document.getElementById('photoModal');
+            const modalImg = document.getElementById('modalImage');
+            const modalTitle = document.getElementById('photoTitle');
+            const modalDesc = document.getElementById('photoDescription');
+            const modalYear = document.getElementById('photoYear');
+            const modalCategory = document.getElementById('photoCategory');
+            const modalLikes = document.getElementById('photoLikes');
+            
+            modalImg.src = photo.src;
+            modalTitle.textContent = photo.title;
+            modalDesc.textContent = photo.description;
+            modalYear.textContent = photo.year;
+            modalCategory.textContent = photo.category;
+            modalLikes.textContent = photo.likes;
+            
+            modal.style.display = 'block';
+            
+            // Like button functionality
+            document.getElementById('likePhoto').onclick = function() {
+                photo.likes++;
+                modalLikes.textContent = photo.likes;
+                updateGalleryLikes(photo.id, photo.likes);
+                
+                // Update button
+                this.innerHTML = '<i class="fas fa-heart"></i> Liked!';
+                this.disabled = true;
+            };
+            
+            // Download button functionality
+            document.getElementById('downloadPhoto').onclick = function() {
+                downloadPhoto(photo.src, photo.title);
+            };
+        }
+        
+        // Function untuk update jumlah like di gallery
+        function updateGalleryLikes(photoId, newLikes) {
+            const photoIndex = exoGallery.findIndex(p => p.id === photoId);
+            if (photoIndex !== -1) {
+                exoGallery[photoIndex].likes = newLikes;
+            }
+        }
+        
+        // Function untuk download foto
+        function downloadPhoto(src, title) {
+            const link = document.createElement('a');
+            link.href = src;
+            link.download = `EXO_${title.replace(/\s+/g, '_')}.jpg`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            // Show download confirmation
+            alert(`Photo "${title}" has been downloaded!`);
+        }
+        
+        // Function untuk foto random
+        function showRandomPhoto() {
+            const randomIndex = Math.floor(Math.random() * exoGallery.length);
+            openPhotoModal(exoGallery[randomIndex]);
+        }
+        
+        // Function untuk update statistik foto
+        function updatePhotoStats(photos) {
+            document.getElementById('totalPhotos').textContent = photos.length;
+            
+            // Hitung foto hari ini (simulasi)
+            const today = new Date().getFullYear();
+            const todayPhotos = photos.filter(photo => photo.year === today).length;
+            document.getElementById('todayUploads').textContent = todayPhotos;
+        }
+        
+        // Function untuk upload foto (simulasi)
+        function setupUpload() {
+            const uploadInput = document.getElementById('photoUpload');
+            const uploadBox = document.getElementById('uploadBox');
+            
+            uploadInput.addEventListener('change', function(e) {
+                const files = e.target.files;
+                if (files.length > 0) {
+                    // Simulate upload process
+                    uploadBox.innerHTML = `
+                        <div class="upload-progress">
+                            <div class="progress-bar" style="width: 0%"></div>
+                        </div>
+                        <p>Uploading ${files.length} photo(s)...</p>
+                    `;
+                    
+                    // Simulate progress with while loop
+                    let progress = 0;
+                    const interval = setInterval(() => {
+                        progress += 10;
+                        document.querySelector('.progress-bar').style.width = `${progress}%`;
+                        
+                        if (progress >= 100) {
+                            clearInterval(interval);
+                            uploadBox.innerHTML = `
+                                <i class="fas fa-check-circle" style="color: #4CAF50; font-size: 48px;"></i>
+                                <h3>Upload Successful!</h3>
+                                <p>${files.length} photo(s) uploaded</p>
+                                <button class="btn-primary" onclick="location.reload()">View Photos</button>
+                            `;
+                            
+                            // Update stats
+                            const currentTotal = parseInt(document.getElementById('totalPhotos').textContent);
+                            document.getElementById('totalPhotos').textContent = currentTotal + files.length;
+                            document.getElementById('todayUploads').textContent = files.length;
+                        }
+                    }, 200);
+                }
+            });
+        }
+        
+        // Event listeners
+        document.getElementById('galleryCategory').addEventListener('change', displayGallery);
+        document.getElementById('galleryYear').addEventListener('change', displayGallery);
+        document.getElementById('randomPhoto').addEventListener('click', showRandomPhoto);
+        
+        // Close modal functionality
+        document.querySelector('.close-modal').addEventListener('click', function() {
+            document.getElementById('photoModal').style.display = 'none';
+        });
+        
+        // Close modal when clicking outside
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('photoModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+        
+        // Inisialisasi saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', function() {
+            displayGallery();
+            setupUpload();
+            updateMemberCount();
+        });
+    </script>
+</body>
+</html>

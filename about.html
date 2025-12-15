@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About EXO-L | EXO Fandom</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="images/icons/iconweb.png">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">EXO<span>L</span></a>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="member.html" class="nav-link">Members</a></li>
+                <li><a href="albums.html" class="nav-link">Albums</a></li>
+                <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                <li><a href="about.html" class="nav-link active">About</a></li>
+                <li class="member-counter">
+                    <i class="fas fa-users"></i>
+                    <span id="memberCount">0</span> EXO-L Online
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- About Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">About EXO-L</h1>
+            <p class="page-subtitle">Official Fansite for EXO and EXO-L Worldwide</p>
+        </div>
+    </section>
+
+    <!-- About Content -->
+    <section class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Welcome to EXO-L Fandom Website</h2>
+                    <p>This is the official fansite dedicated to EXO and EXO-L (EXO's fandom name) around the world. Our mission is to provide comprehensive, accurate, and up-to-date information about EXO while creating a welcoming community for all fans.</p>
+                    
+                    <h3>What is EXO-L?</h3>
+                    <p>EXO-L is the official fandom name for EXO fans. The "L" stands for "Love" and also represents the link between EXO-K and EXO-M. EXO-Ls are known for their passionate support and dedication to the group.</p>
+                    
+                    <h3>About EXO</h3>
+                    <p>EXO is a South Korean-Chinese boy band formed by SM Entertainment in 2011. The group debuted in 2012 with twelve members separated into two subgroups: EXO-K (Suho, Baekhyun, Chanyeol, D.O., Kai, and Sehun) and EXO-M (Xiumin, Lay, Chen, and former members).</p>
+                    
+                    <div class="exo-facts">
+                        <h3>EXO Facts</h3>
+                        <div class="facts-grid">
+                            <div class="fact-card">
+                                <i class="fas fa-calendar-alt"></i>
+                                <h4>Debut Date</h4>
+                                <p>April 8, 2012</p>
+                            </div>
+                            <div class="fact-card">
+                                <i class="fas fa-users"></i>
+                                <h4>Current Members</h4>
+                                <p>9 Members</p>
+                            </div>
+                            <div class="fact-card">
+                                <i class="fas fa-trophy"></i>
+                                <h4>Daesang Awards</h4>
+                                <p>100+ Awards</p>
+                            </div>
+                            <div class="fact-card">
+                                <i class="fas fa-globe-asia"></i>
+                                <h4>Fandom Size</h4>
+                                <p>Millions Worldwide</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="about-image">
+                    <img src="images/about/exo-timeline.png" alt="EXO Group Photo">
+                    <div class="image-caption">
+                        EXO - The Kings of K-Pop
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fan Counter -->
+    <section class="fan-counter-section">
+        <div class="container">
+            <h2 class="section-title">EXO-L Worldwide</h2>
+            <div class="counter-container">
+                <div class="counter-item">
+                    <h3 id="fanCount">0</h3>
+                    <p>Registered EXO-L</p>
+                </div>
+                <div class="counter-item">
+                    <h3 id="countryCount">0</h3>
+                    <p>Countries</p>
+                </div>
+                <div class="counter-item">
+                    <h3 id="albumSales">0</h3>
+                    <p>Albums Sold</p>
+                </div>
+                <div class="counter-item">
+                    <h3 id="streamCount">0</h3>
+                    <p>Streams (Billions)</p>
+                </div>
+            </div>
+            <button class="btn-primary" id="joinBtn">Join EXO-L Now</button>
+        </div>
+    </section>
+
+    <!-- Fan Features -->
+    <section class="features-section">
+        <div class="container">
+            <h2 class="section-title">Fan Features</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-newspaper"></i>
+                    </div>
+                    <h3>Latest News</h3>
+                    <p>Get the latest updates about EXO activities, comebacks, and schedules.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-photo-video"></i>
+                    </div>
+                    <h3>Exclusive Content</h3>
+                    <p>Access photos, videos, and behind-the-scenes content not available elsewhere.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Community Forum</h3>
+                    <p>Connect with EXO-L from around the world in our community discussions.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <h3>Fan Projects</h3>
+                    <p>Participate in organized fan projects and events to support EXO.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Get in Touch</h3>
+                    <p>Have questions, suggestions, or want to report an issue? Contact our team!</p>
+                    <div class="contact-details">
+                        <p><i class="fas fa-envelope"></i> muthiashahibah12@gmail.com</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Indonesia, Tangerang</p>
+                    </div>
+                    <div class="social-links">
+                        <h4>Follow Us</h4>
+                        <div class="social-icons">
+                            <a target="_blank" href="https://www.instagram.com/muthiashahibah"><i class="fab fa-instagram"></i></a>
+                            <a target="_blank" href="https://github.com/Muthiah-Web"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <select id="subject" required>
+                                <option value="">Select Subject</option>
+                                <option value="general">General Inquiry</option>
+                                <option value="content">Content Suggestion</option>
+                                <option value="bug">Report Bug/Issue</option>
+                                <option value="collab">Collaboration</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h3>EXO<span>L</span></h3>
+                    <p>Official Fansite for EXO and EXO-L</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="member.html">Members</a></li>
+                        <li><a href="albums.html">Albums</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="about.html">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h4>Social Media EXO</h4>
+                    <div class="social-icons">
+                        <a target="_blank" href="https://www.instagram.com/weareone.exo"><i class="fab fa-instagram"></i></a>
+                        <a target="_blank" href="https://www.tiktok.com/@weareone.exo_official"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 EXO-L Fandom Website. All rights reserved. | This is a fan-made website for educational purposes.</p>
+                <p class="disclaimer">This website is not affiliated with SM Entertainment or EXO. All content is for educational purposes only.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Function untuk update counter dengan animasi
+        function updateCounters() {
+            // Gunakan perulangan while untuk animasi counter
+            const fanCount = document.getElementById('fanCount');
+            const countryCount = document.getElementById('countryCount');
+            const albumSales = document.getElementById('albumSales');
+            const streamCount = document.getElementById('streamCount');
+            
+            const targets = [5000000, 150, 50000000, 10];
+            const counters = [fanCount, countryCount, albumSales, streamCount];
+            const increments = [100000, 3, 1000000, 0.2];
+            
+            let i = 0;
+            while (i < counters.length) {
+                animateCounter(counters[i], 0, targets[i], increments[i]);
+                i++;
+            }
+        }
+        
+        // Function untuk animasi counter
+        function animateCounter(element, start, end, increment) {
+            let current = start;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= end) {
+                    current = end;
+                    clearInterval(timer);
+                }
+                
+                // Format angka
+                let displayValue;
+                if (end >= 1000000) {
+                    displayValue = (current / 1000000).toFixed(1) + 'M';
+                } else if (end >= 1000) {
+                    displayValue = (current / 1000).toFixed(0) + 'K';
+                } else {
+                    displayValue = Math.floor(current);
+                }
+                
+                element.textContent = displayValue;
+            }, 30);
+        }
+        
+        // Function untuk form submission
+        function setupContactForm() {
+            const form = document.getElementById('contactForm');
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Mengumpulkan data form
+                const formData = {
+                    name: document.getElementById('name').value,
+                    email: document.getElementById('email').value,
+                    subject: document.getElementById('subject').value,
+                    message: document.getElementById('message').value
+                };
+                
+                // Validasi menggunakan kondisi if-else
+                if (!formData.name || !formData.email || !formData.subject || !formData.message) {
+                    alert('Please fill in all fields!');
+                    return;
+                }
+                
+                // Validasi email dengan regex sederhana
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(formData.email)) {
+                    alert('Please enter a valid email address!');
+                    return;
+                }
+                
+                // Proses form submission (simulasi)
+                console.log('Form submitted:', formData);
+                
+                // Tampilkan pesan sukses
+                alert(`Thank you, ${formData.name}! Your message has been sent. We'll respond within 2-3 business days.`);
+                
+                // Reset form
+                form.reset();
+            });
+        }
+        
+        // Function untuk join button
+        function setupJoinButton() {
+            const joinBtn = document.getElementById('joinBtn');
+            
+            joinBtn.addEventListener('click', function() {
+                // Tampilkan form pendaftaran sederhana
+                const name = prompt('Enter your name to join EXO-L:');
+                
+                if (name) {
+                    // Gunakan switch case untuk respons yang berbeda
+                    const responseType = Math.floor(Math.random() * 3); // 0, 1, atau 2
+                    
+                    switch(responseType) {
+                        case 0:
+                            alert(`Welcome to EXO-L, ${name}! We're excited to have you join our fandom!`);
+                            break;
+                        case 1:
+                            alert(`Hello ${name}! You're now officially an EXO-L. Let's support EXO together!`);
+                            break;
+                        case 2:
+                            alert(`${name}, welcome to the EXO-L family! We are one!`);
+                            break;
+                        default:
+                            alert(`Welcome ${name}!`);
+                    }
+                    
+                    // Update fan count (tambah 1)
+                    const currentCount = document.getElementById('fanCount').textContent;
+                    const numericCount = parseFloat(currentCount.replace(/[MK]/g, '')) * 
+                                        (currentCount.includes('M') ? 1000000 : 
+                                         currentCount.includes('K') ? 1000 : 1);
+                    document.getElementById('fanCount').textContent = 
+                        Math.round((numericCount + 1) / 1000000 * 10) / 10 + 'M';
+                }
+            });
+        }
+        
+        // Function untuk menampilkan data EXO dengan map
+        function displayEXOInfo() {
+            const exoInfo = {
+                debut: "April 8, 2012",
+                members: 9,
+                company: "SM Entertainment",
+                fandom: "EXO-L",
+                lightstick: "Eribong"
+            };
+            
+            // Gunakan map untuk membuat array info
+            const infoArray = Object.entries(exoInfo).map(([key, value]) => {
+                return `${key}: ${value}`;
+            });
+            
+            console.log('EXO Information:', infoArray);
+        }
+        
+        // Inisialisasi saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCounters();
+            setupContactForm();
+            setupJoinButton();
+            displayEXOInfo();
+            updateMemberCount();
+            
+            // Update member count setiap 10 detik (simulasi)
+            setInterval(updateMemberCount, 10000);
+        });
+    </script>
+</body>
+</html>
